@@ -416,6 +416,15 @@ Diagrama: [`metodologia/flow.png`](./ejemplos/metodologia/flow.png) (fuente `flo
 `render_flow.py`). Caso concreto de principio a fin:
 [`metodologia/EJEMPLO_REAL.md`](./ejemplos/metodologia/EJEMPLO_REAL.md).
 
+> **El autor no mueve su propia portería** (revisión 2026-12-06.3). Una sesión que escribe el código *y* su
+> test puede poner el test en verde cambiando el test: quitar un assert, aflojar un valor esperado, marcarlo
+> skip. Por eso, en cuanto un test está confirmado en RED sus aserciones quedan **congeladas**: anota el sha
+> del commit RED y pasa [`scripts/test_integrity_gate.py`](./docs/ai-agents-code-methodology/scripts/test_integrity_gate.py)
+> `--base <red-sha>` antes de decir GREEN. Cualquier debilitamiento lo aprueba **solo el humano**, en voz alta y
+> con su motivo en `.test-integrity-allow`. Y para helpers puros sobre formas de entrada, un test de
+> propiedades solo ayuda si sus generadores producen **valores frontera** — y solo te fías de él después de
+> plantar el bug y verlo en rojo.
+
 > **El gate outbound son CINCO checks** (no solo "los tests pasan"):
 > **(0) validar el instrumento de medida antes de fiarte de él** — todo `_diag_*`/`_sweep_*` que informe una
 > decisión de envío se corre primero contra un **caso de respuesta conocida**, y ese resultado se anota junto
@@ -675,6 +684,17 @@ Y un borrado deliberado del registro compartido es ahora `delete.sh` en el publi
 lápida en el bucket: `aws s3 sync` no sabe distinguir "borrado a propósito" de "falta", así que un
 fichero borrado a mano volvía con el siguiente push de cualquier máquina. Herramientas:
 [`ejemplos/metodologia/tools/`](./ejemplos/metodologia/tools/).
+
+**Guardia de sobrescritura v2 (revisión 2026-12-06.3).** La lista de ficheros "hub" protegidos era el punto
+débil: la siguiente pérdida vino de un fichero que nadie había listado, y del lado del `pull`, donde
+`aws s3 sync` copia por **diferencia de tamaño**, no por "más nuevo". Ahora el guardia mira **cada fichero, en
+las dos direcciones**: el `push` se salta lo que cambió en el almacén y tú no tocaste (*stale*) y rechaza
+(`exit 4`) lo editado en los dos lados; el `pull` **conserva** tu edición si la copia del almacén es más vieja,
+trae las actualizaciones del mismo tamaño que el CLI no ve, y para (`exit 6`) ante una edición en los dos
+lados. Se resuelve fusionando y publicando con `--mark-merged <raíz>/<ruta>`, no con `--allow-clobber`. Y el
+ledger de actividad cuenta ya también el **uso de las herramientas** (`tool:atl`, solo el código de salida,
+nunca los argumentos), para medir la adopción en vez de suponerla. Qué cambió en conjunto:
+[`METHODOLOGY_REVISION.md`](./docs/ai-agents-code-methodology/METHODOLOGY_REVISION.md).
 
 Léela por la forma, no por los comandos. Cada paso peligroso está detrás de una pregunta que
 responde antes — *¿hay trabajo local sin publicar?, ¿qué ficheros va a sobrescribir este pull?,

@@ -1,5 +1,6 @@
 ---
 name: evidence
+version: 2026-12-06.3
 description: Collect the evidence of a service run (source as it was at the run, generated artefact, result JSON, log lines, manifest) from a non-prod environment by app URL, document id or container id + file name, or discover every failed run in a time window. Read-only. Use when a document failed or is reported, when QA/support sends an app URL, or to gather a ticket's evidence.
 ---
 
@@ -38,7 +39,14 @@ uv run -q --with boto3 python evidence.py selftest
   | 5 | guard (narrow `--since`) |
   | 6 | bucket no longer keeps old versions (versioning off or an expiry rule): tell the user |
 
+`discover --list` only counts and groups failures by signature — it **downloads nothing**, which is why
+`day start` (step 3c) can run it every morning. `discover` without `--list` and `fetch` do download.
+
 ## Hard rules
 1. Never run the processor on a fetched `source__` file in place: it may re-save its input. Copy to scratch first.
 2. Re-login before drawing any conclusion from an AWS error.
 3. Prod is not supported (no access, by design).
+4. Read-only by construction: every AWS call goes through a wrapper that refuses anything but
+   `get_/list_/describe_/head_/filter_log_events`. Never add a write "just for this case".
+5. A fetched run can hold a client document: keep it under the excluded `_evidence/` (or a ticket
+   folder), never attach or paste it anywhere outward.

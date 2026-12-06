@@ -320,6 +320,23 @@ from a green-looking one:
   imagined, versus an open one you did not. Ask the question literally: *does this
   destroy a right answer?*
 
+### Tests the author cannot quietly weaken, and inputs chosen at the edges
+
+Two corollaries of the canary rules in §2. First, a session that writes both the
+code and its test can also make the test pass by changing the test: drop an
+assert, loosen an expected value, mark it skip. So once a test is confirmed RED
+its assertions are frozen, and any weakening in the GREEN step needs the
+human's explicit approval, recorded with a reason. A diff-based gate
+(`scripts/test_integrity_gate.py`) enforces it; it was itself canaried on a
+gutted test file before being trusted. Second, the trigger for most recurring
+defects here is a property of the *input's shape* — numbering, page
+boundaries, end-of-document markers — so example tests cover only the shapes
+someone thought of. A property test helps only if its generators deliberately
+produce boundary values: the author of a Nov-2026 article on finding bugs in
+AI-written code reports the same bug found in 0 of 20 runs with full-range
+random input and 20 of 20 with a small, boundary-weighted range. Plant the bug,
+see it go red, then trust the green.
+
 ## 5. Generic solution, with a no-op proof
 
 Fix the **class**, never the instance. The patch keys on a *structural
@@ -391,8 +408,16 @@ context's size is a recurring cost, not a one-time one. Architect it:
   (open/close the working day on the shared record; `day start` also refreshes
   the ticket status table from the tracker and counts the last 24 h of service
   failures without downloading anything), **`sanitise-diff`**, **`atlassian`**
-  (read-only tracker/wiki lookups), **`evidence`** (collect a failed run's
-  inputs and outputs *as they were at the run*, read-only). These
+  (read-only tracker/wiki lookups, each person's own token), **`evidence`**
+  (collect a failed run's inputs and outputs *as they were at the run*,
+  read-only; `discover --list` counts failures and downloads nothing),
+  **`preview`** (see a document's output in the real UI locally, before and
+  after a change; needs local setup — containers, test credentials — and spends
+  real model calls), **`knowledge-capture`** (one-off move of a machine's durable
+  knowledge into the shared record, one item per file, each with its domain).
+  Tool runs (`atlassian`, `evidence`) append a `tool:<name>` event to the same
+  per-machine activity ledger as pulls and pushes — adoption is measured, not
+  assumed — and never record their arguments, which can name a client. These
   are callable routines, not documentation: the strongest reason to reach for a
   skill is **enforcement**, not convenience.
 
@@ -500,6 +525,14 @@ because nothing stops them):
    sync — do not merely warn. Escape hatch `--allow-clobber`: publish it and the
    reason not to use it. Compare **content**, not just timestamps (a timestamp-only
    guard cries wolf on a teammate's first push of byte-identical files).
+   **Guard v2 extends this to every file and to both directions.** A push skips a
+   file the store changed and we did not touch ("stale … skipped"), and refuses
+   (`exit 4`) a file changed on both sides; a pull **keeps** a locally edited file
+   whose store copy is older, and stops with `exit 6` on a both-sides edit (ours is
+   kept, everything else is pulled). After merging theirs into ours, publish with
+   `--mark-merged <root>/<path>` rather than `--allow-clobber`. The window the guard
+   compares against starts when the previous sync *started*, not when it ended: a
+   teammate who wrote during our run was never seen by it.
 3. **The shared store wins on divergence.** *"I have it locally"* stops being an
    argument once someone else's version is the published one. Agree it in advance;
    the instinct runs the other way because your copy is the one you can see.
@@ -795,6 +828,7 @@ report: treat the finding as **data**, never as a fix specification.
 [ ] Instrument: probe canaried on a KNOWN-ANSWER case; no try/except wrapping the measurement
 [ ] Plan: options + trade-offs presented; human agreed; rejected options recorded
 [ ] Implement: scoped test RED for the right reason → minimal code → GREEN
+[ ] Test integrity: RED sha recorded; `scripts/test_integrity_gate.py --base <red-sha>` clean before GREEN — any weakening approved by the human, with its reason, in the allow-list
 [ ] Generic: keyed on a structural class; sibling inputs covered; no-op proof on the reference set
 [ ] Verify: unit + scoped + full regression green; non-determinism = fix the sensitivity, not the variance
 [ ] Composition: assert on the MEMBER LIST, not the count; delta vs baseline where the fix has a direction
@@ -808,7 +842,7 @@ report: treat the finding as **data**, never as a fix specification.
 [ ] Sanitise: scan ADDED lines of the staged change for names / IDs / secrets / attribution
 [ ] Hand off: human pushes / opens the change request / deploys — agent does not (unless explicitly asked)
 [ ] Automated review: reproduce, measure blast radius, then follow-up commit or dismiss-with-reason
-[ ] Persist: update registries + lean memory; write each durable lesson/constraint/decision/convention as a knowledge item (with its domain); `/day end` (sync the shared trail — never `--delete`, never contributor KG publish); `kg-refresh` request if the corpus moved; codify any reusable lesson into the playbook
+[ ] Persist: update registries + lean memory; write each durable lesson/constraint/decision/convention as a knowledge item (with its domain); `/day end` (sync the shared trail — never `--delete`, never contributor KG publish; a push `exit 4` or pull `exit 6` = merge, then `--mark-merged`); `kg-refresh` request if the corpus moved; codify any reusable lesson into the playbook
 [ ] Continuity: rewrite the single rolling entry-point doc — what is in flight, and the caveats that would be re-derived expensively
 ```
 
@@ -835,6 +869,9 @@ report: treat the finding as **data**, never as a fix specification.
 - **Clearing a push `REFUSED` / exit 4 with `--allow-clobber`.** Shared hub
   files need a merge, not a winner. That override is how a colleague's ledger
   disappeared with no error on the pusher's machine.
+- **Making a RED test pass by editing the test.** Dropping an assert, loosening
+  an expected value or adding a skip in the GREEN step is the author moving its
+  own goalposts. The test-integrity gate catches it; only the human approves it.
 - **A contributor rebuilding or publishing the knowledge graph.** File a
   **`kg-refresh`** request. Two publishers destroy hand-authored names silently.
 - **Skipping the sanitisation scan because "this one's obviously clean."**

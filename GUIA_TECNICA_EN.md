@@ -417,6 +417,15 @@ Diagram: [`metodologia/flow.png`](./ejemplos/metodologia/flow.png) (source `flow
 `render_flow.py`). Concrete case from start to finish:
 [`metodologia/EJEMPLO_REAL.md`](./ejemplos/metodologia/EJEMPLO_REAL.md).
 
+> **The author does not move its own goalposts** (revision 2026-12-06.3). A session that writes the code *and*
+> its test can turn the test green by changing the test: drop an assert, loosen an expected value, mark it
+> skip. So once a test is confirmed RED its assertions are **frozen**: record the RED commit sha and run
+> [`scripts/test_integrity_gate.py`](./docs/ai-agents-code-methodology/scripts/test_integrity_gate.py)
+> `--base <red-sha>` before claiming GREEN. Any weakening is approved **by the human only**, said out loud and
+> recorded with its reason in `.test-integrity-allow`. And for pure helpers over input shapes, a property
+> test helps only if its generators produce **boundary values** — trust it only after planting the bug and
+> seeing it go red.
+
 > **The outbound gate is FIVE checks** (not just "the tests pass"):
 > **(0) validate the measuring instrument before trusting it** — any `_diag_*`/`_sweep_*` that informs a ship
 > decision is first run against a **known-answer case**, and that result recorded next to the finding; never
@@ -675,6 +684,16 @@ skill). And a deliberate deletion from the shared record is now `delete.sh` on t
 leaves a tombstone in the bucket: `aws s3 sync` cannot tell "deleted on purpose" from "missing", so a
 file deleted by hand came back with the next push from any machine. Tools:
 [`ejemplos/metodologia/tools/`](./ejemplos/metodologia/tools/).
+
+**Overwrite guard v2 (revision 2026-12-06.3).** The list of protected "hub" files was the weak point: the
+next loss came from a file nobody had listed, and from the `pull` side, where `aws s3 sync` copies on a
+**size difference**, not on "newer". The guard now checks **every file, in both directions**: the `push` skips
+what changed in the store and you did not touch (*stale*) and refuses (`exit 4`) what was edited on both
+sides; the `pull` **keeps** your edit when the store copy is older, fetches same-size updates the CLI cannot
+see, and stops (`exit 6`) on a both-sides edit. The resolution is a merge, then `--mark-merged <root>/<path>`,
+not `--allow-clobber`. And the activity ledger now also counts **tool use** (`tool:atl`, exit code only,
+never the arguments), so adoption is measured rather than assumed. Everything that changed:
+[`METHODOLOGY_REVISION.md`](./docs/ai-agents-code-methodology/METHODOLOGY_REVISION.md).
 
 Read it for the shape rather than the commands. Every dangerous step is gated behind a question it
 answers first — *is there unpublished local work? which files will this pull overwrite? may this

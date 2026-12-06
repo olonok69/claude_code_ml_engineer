@@ -46,7 +46,7 @@ Una skill que decide sola en el caso ambiguo es la que acaba destruyendo trabajo
 
 ### Las otras skills reales de este proyecto
 
-Todas sanitizadas (sin nombres de cliente, IDs de ticket ni identificadores de cuenta):
+Todas sanitizadas (sin nombres de cliente, IDs de ticket ni identificadores de cuenta) y con su línea `version:` del kit — revisión **2026-12-06.3** (ver [`METHODOLOGY_REVISION.md`](../../docs/ai-agents-code-methodology/METHODOLOGY_REVISION.md)):
 
 | Skill | Para qué | Lo que enseña |
 |---|---|---|
@@ -55,7 +55,14 @@ Todas sanitizadas (sin nombres de cliente, IDs de ticket ni identificadores de c
 | [`sanitise-diff`](./.claude/skills/sanitise-diff/SKILL.md) | Puerta mecánica antes de commit/PR: nombres de cliente, IDs de ticket, secretos, auto-atribución del agente | ⚠️ Lee su nota final: **el fichero cuya misión es cazar nombres de cliente es el único que los contiene todos**. La lista va fuera, gitignored. |
 | [`atlassian`](./.claude/skills/atlassian/SKILL.md) | Leer Jira y Confluence (estado vivo, enlaces, comentarios, XML del ticket, diff de una página contra un fichero local) | ⚠️ La frontera lectura/escritura vive **en el código**: una sola función de red y solo `GET`, con un test que lo afirma. Escribir en Confluence es otra herramienta con plan → diff → **OK humano por página** → apply. Tickets: siempre la persona. Herramienta: [`../metodologia/tools/atlassian/`](../metodologia/tools/atlassian/). |
 | [`evidence`](./.claude/skills/evidence/SKILL.md) | Reunir la evidencia de una ejecución (fuente tal y como estaba, artefacto, JSON de resultado, log, manifiesto) o descubrir todos los fallos de una ventana | ⚠️⚠️ Su primer canario **pasó con versiones equivocadas** porque dos subidas eran idénticas byte a byte; ahora afirma timestamps conocidos. Núcleo y diseño: [`../metodologia/tools/evidence/`](../metodologia/tools/README.md). |
+| [`knowledge-capture`](./.claude/skills/knowledge-capture/SKILL.md) | Pasar una vez lo que una máquina sabe (memoria del agente, ficheros sin publicar, commits sin subir) al registro compartido: **un fichero por item**, cada uno con su `domain` | La memoria del agente es para el estado personal en curso; lo durable se escribe una vez donde el grafo y los demás lo ven. Puertas: `verify` (las cuentas cuadran), `validate`, `names-check`. Después, `day end` lo hace a diario. |
+| [`preview`](./.claude/skills/preview/SKILL.md) | Ver un documento procesado en la página real de la UI, en local, antes/después de un cambio | ⚠️ **Necesita setup local** (Docker, imagen, credenciales de test) y gasta llamadas reales al modelo. Es una ayuda para *mirar*, no una puerta: no sustituye la reproducción en la etapa del contrato ni la verificación en la imagen desplegada. Los documentos de cliente **nunca** dentro de `data/`. |
 | [`methodology-plan`](./.claude/skills/methodology-plan/SKILL.md) | Rellenar la plantilla de planificación tras el triaje y la investigación barata | Una skill como *gate de proceso*: no escribe código, obliga a que exista un plan antes. |
+
+Desde la revisión 2026-12-06.3, `day` aplica el **guardia de sobrescritura v2** (un `pull` conserva tus
+ediciones y para con `exit 6` si un fichero se editó en los dos lados; un `push` rechaza con `exit 4` y se
+resuelve fusionando y publicando con `--mark-merged`, no con `--allow-clobber`), pide en `day end` los
+**items de conocimiento** del día (paso 1b, con su `domain`) y avisa cuando toca refrescar el grafo.
 
 `day start` también refresca la tabla de estado de tickets desde el tracker (paso 3b: el publisher la
 escribe, el resto solo recibe el resumen) y cuenta los fallos del servicio de las últimas 24 h sin

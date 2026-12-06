@@ -1,5 +1,6 @@
 ---
 name: atlassian
+version: 2026-12-06.3
 description: Read Jira issues/links/comments/XML and Confluence pages (search, read, diff a local file against a page) via the REST token. Read-only. Use when a ticket's live status, links or comments are needed, to export a ticket XML, or to compare a local doc with its Confluence page.
 ---
 
@@ -36,7 +37,8 @@ JIRA_API_TOKEN=<your own token from id.atlassian.com → Security → API tokens
 
 Write it in your own terminal, `chmod 600` it, and never paste the token into a chat or a file under
 `data/`. The same token reads Confluence. Check: `python3 $T jira issue PROJ-123` → exit 0 works, exit 2
-means the file is missing or wrong.
+means the file is missing or wrong. `s3-sync/validate.sh` also checks the token with one `GET` when the
+file exists (never printed; a failure is reported, not counted in the machine verdict).
 
 ## Hard rules
 
@@ -51,6 +53,10 @@ means the file is missing or wrong.
      reads the page back afterwards. One page per confirmation. No create/delete/move path exists.
 2. **Never print, paste or log the token**, nor the contents of `jira.env`.
 3. **Cite tickets by key** in outward text, never local file paths.
+
+Each CLI run appends one `tool:atl` event (exit code only, **never the arguments** — a ticket key or a
+query can name a client) to this machine's activity ledger, so `activity.sh` shows who actually uses the
+tool. `ACTIVITY_LEDGER=off` switches it off; a copy of `atl.py` outside the tools folder runs without it.
 
 A ticket status table can be refreshed from Jira + GitHub by a separate script at `/day start` (step 3b
 of the `day` skill): the publisher writes it, every other machine gets a report-only summary.

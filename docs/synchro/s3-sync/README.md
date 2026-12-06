@@ -276,6 +276,17 @@ Two refinements that turned out to matter more than the check itself:
   his day. He had. **Before concluding a teammate skipped a process step, check whether your own
   tooling ate the evidence.**
 
+- **Guard v2 (2026-11-27): every file, both directions.** The hub-file list was the weak point: the
+  next loss came from a file nobody had listed, and from the *pull* side, where `aws s3 sync` copies
+  on a size difference rather than on "newer". The guard now checks every file against a per-machine
+  base record and the store's copy, by content. Push: a file the store changed and we did not touch
+  is skipped as stale; a file changed on both sides is refused (`exit 4`). Pull: a local edit whose
+  store copy is older is **kept**; a same-size update the CLI cannot see is fetched one by one; a
+  both-sides edit stops the run with `exit 6` after everything else is pulled. The resolution is a
+  merge followed by `./data-push.sh --go --mark-merged <root>/<path>` — not `--allow-clobber`. The
+  window starts when the previous sync **started**: a teammate who wrote during a 20-minute push was
+  never seen by it.
+
 Course scripts (genericised): [`ejemplos/metodologia/s3-sync/`](../../../ejemplos/metodologia/s3-sync/).
 Routine that drives them: the Claude Code [`day` skill](../../../ejemplos/skills-plugins/.claude/skills/day/SKILL.md)
 (`day start` / `day end` / `day status` / `day baton`). Query the derived index with
@@ -348,6 +359,7 @@ tells the other machines.
 # Dry-run is the DEFAULT — nothing transfers until you say --go
 ./data-pull.sh              # preview, then:  ./data-pull.sh --go
 ./data-push.sh              # preview, then:  ./data-push.sh --go
+./data-push.sh --go --mark-merged changes/STATUS.md   # after merging a refused (exit 4) file
 
 # Browse the shared store live, read-only
 ./mount-data.sh             # mounts at ~/s3-<name>-data

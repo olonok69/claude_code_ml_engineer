@@ -10,6 +10,7 @@ This file lists all artifacts included in the portable methodology package.
 4. `START_HERE.md`
 5. `TRANSFER_AND_BOOTSTRAP.md`
 6. `NEW_REPO_CONFIGURATION_PLAN.md`
+7. `METHODOLOGY_REVISION.md` (which revision this copy is, and what changed)
 
 ## Visual flow
 
@@ -32,6 +33,9 @@ This file lists all artifacts included in the portable methodology package.
 ## Scripts
 
 1. `scripts/bootstrap-new-repo.ps1.txt`
+2. `scripts/test_integrity_gate.py` (stdlib; fails when a RED test is weakened)
+3. `scripts/test_test_integrity_gate.py` (its tests, incl. a known-answer canary)
+4. `scripts/test_integrity_gate_USAGE.md`
 
 ## Intended use
 

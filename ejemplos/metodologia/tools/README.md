@@ -1,4 +1,4 @@
-# `tools/` — dos herramientas de lectura para el agente
+# `tools/` — dos herramientas de lectura para el agente (y el ledger que mide su uso)
 
 Copias genericizadas de dos herramientas reales del proyecto. Las dos comparten una idea:
 **el agente puede leer mucho más de lo que puede escribir**, y esa frontera se impone en el código,
@@ -8,6 +8,7 @@ no en una instrucción.
 |---|---|---|
 | [`atlassian/`](./atlassian/) | Cliente Jira + Confluence de **solo lectura** (`atl.py`) y el único camino de escritura, a una página de Confluence, con confirmación humana (`confluence_write.py`) | [`atlassian`](../../skills-plugins/.claude/skills/atlassian/SKILL.md) |
 | [`evidence/`](./evidence/) | El núcleo reutilizable de la captura de evidencia de una ejecución: elegir la **versión de S3** que una ejecución usó de verdad, cliente AWS de solo lectura, limpieza de URLs firmadas | [`evidence`](../../skills-plugins/.claude/skills/evidence/SKILL.md) |
+| [`activity_ledger.py`](./activity_ledger.py) | Una línea por ejecución de herramienta (`tool:atl`, …) en el mismo ledger por máquina que los `pull`/`push` (`s3-sync/_activity/<máquina>.jsonl`); `activity.sh` la muestra. **Nunca guarda los argumentos** (una clave de ticket o una ruta pueden nombrar a un cliente) y `mode` es `run`, nunca `go`, para que una ejecución de herramienta no mueva la ventana del guardia de sobrescritura. Si falla, la herramienta no falla. `ACTIVITY_LEDGER=off` la apaga | — (la usa `atl.py`) |
 
 ```bash
 cd ejemplos/metodologia/tools

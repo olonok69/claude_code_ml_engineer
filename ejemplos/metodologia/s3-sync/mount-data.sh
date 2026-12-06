@@ -15,7 +15,7 @@ source ./config.env
 
 if ! command -v mount-s3 >/dev/null 2>&1; then
   echo "mount-s3 not installed. Install it first:" >&2
-  echo "  sudo apt-get install ./mount-s3.deb   (see README.md)" >&2
+  echo "  wget https://s3.amazonaws.com/mountpoint-s3-release/latest/x86_64/mount-s3.deb && sudo apt-get install ./mount-s3.deb   (see README.md)" >&2
   exit 1
 fi
 

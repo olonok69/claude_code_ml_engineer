@@ -1,5 +1,7 @@
 # AI Agent Methodology Pack - Start Here
 
+> Methodology revision **2026-12-06.3** — what changed and where the canonical source lives: [`METHODOLOGY_REVISION.md`](./METHODOLOGY_REVISION.md).
+
 Use this folder as a portable starter kit for a different repository and machine.
 
 ## Goal
