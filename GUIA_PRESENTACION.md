@@ -417,6 +417,8 @@ desplegada** → documentar → sanitizar → el humano hace el push. Un review-
 
 🗣️ *"El agente orquesta y es donde vive la inferencia; lo caro se concentra en plan/código/verify, no en buscar."*
 
+🗣️ *"Desde diciembre, cuando un test está en RED queda congelado: si el agente lo afloja para ponerlo verde, una puerta lo para y solo el humano lo aprueba."*
+
 ---
 
 ## 9. Las herramientas del método
@@ -575,6 +577,8 @@ desde un ticket o un PR; moverse degenera en empaquetarlo todo; y cada persona a
 🗣️ *"Y cuando el rastro durable pasa de una máquina a un equipo, aparece una pregunta nueva que no
 existía: el agente tiene que saber en qué máquina está antes de actuar."*
 
+🗣️ *"El guardia protege cada fichero en las dos direcciones; un conflicto se fusiona, no se gana."*
+
 ---
 
 # PARTE 3 — El grafo de conocimiento de tickets (graphify)
@@ -653,7 +657,7 @@ panel de nodo y filtro por comunidad):
 /kg <ticket|tema>     # vecinos de un nodo   (graphify explain)  ← el uso más común
 /kg <A> <B>           # camino más corto A<->B (graphify path)
 /kg find <substr>     # descubrir el nombre exacto de un nodo
-/kg-refresh           # reconstruir tras nuevos tickets (barato, re-runnable)
+/kg-refresh           # reconstruir tras nuevos tickets (publisher, ~1 h)
 ```
 
 Matching difuso: `TKT-100`, `get_letter_end`, `"letter-end"` resuelven. **Determinista, sin LLM en la
@@ -667,6 +671,8 @@ comparten ese código.
 > menor y dirigido, no cero. Así, construir el grafo es una **inversión** que se amortiza: sin inferencia por
 > consulta, resultados **deterministas y reproducibles** (mejor resultado), y ahorro de tiempo y dinero por
 > tarea. 🗣️ *"El grafo no es un gasto: razonar una vez, recuperar mil."*
+
+🗣️ *"Refrescar el grafo no es barato: una hora y unos cien nombres, solo en el publisher."*
 
 **Dónde se engancha:** en la **etapa 1 (Orientar)** de la metodología — la regla *history-first* del
 `CLAUDE.md` dice **corre `/kg <ticket|tema>` antes de hacer grep** en `data/changes/`. El grafo apunta a

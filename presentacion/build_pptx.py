@@ -686,12 +686,12 @@ def build():
         ("3", "Regresión vs. pre-existente (probarlo)", True),
         ("4", "Investigar: oráculo determinista barato", False),
         ("5", "Plan → acuerdo humano explícito", True),
-        ("6", "Implementar: TDD RED → GREEN, mínimo", False),
+        ("6", "Implementar: RED congelado → GREEN, mínimo", False),
         ("7", "Verificar: 5 checks (instrumento → contrato → imagen)", True),
         ("8", "Documentar — cada cosa una vez", False),
         ("9", "Sanitizar — líneas añadidas", False),
         ("10", "Handoff: el humano hace push / PR", False),
-        ("11", "Revisión bot + persistir lecciones", True),
+        ("11", "Revisión bot + persistir (items de conocimiento)", True),
     ]
     for i, (n, label, gate) in enumerate(stages):
         col = i // 6
@@ -910,7 +910,7 @@ def build():
                   ["Alcance estrecho: docs + grafo. Nada de datos de cliente",
                    "Escribe por sync · lee por mount de SOLO LECTURA",
                    "Dry-run por defecto; --go explícito; --delete aparte",
-                   "Versionado = 30 días, no merge · protege pull Y push"], accent=BLUE)
+                   "Versionado = 30 días, no merge · guardia v2: cada fichero, pull Y push"], accent=BLUE)
     panel_bullets(s, 6.8, 2.52, 5.85, 2.25, "Fuente de verdad vs. derivado",
                   ["Los docs mandan; el grafo se DERIVA de ellos",
                    "Los ficheros por ticket casi nunca chocan",
@@ -1007,7 +1007,7 @@ def build():
          ["/kg <ticket|tema>  # vecinos   (explain)",
           "/kg <A> <B>        # camino    (path)",
           "/kg find <substr>  # nombre exacto de nodo",
-          "/kg-refresh        # reconstruir (barato)"],
+          "/kg-refresh        # reconstruir (publisher, ~1 h)"],
          title="Consulta: CERO LLM (kg_query.sh lee graph.json)")
     panel_bullets(s, 7.35, 1.92, 5.3, 2.5, "Dónde se engancha",
                   ["Etapa 1 (Orientar) del flujo de 11 etapas",
@@ -1044,7 +1044,7 @@ def build():
     cards2 = [
         ("5", "El flujo de 11 etapas", "Gates deterministas; el humano posee las decisiones."),
         ("6", "Las tools del método", "CodeGraph · Serena · oráculos: barato→caro; GSD = el método productizado."),
-        ("7", "Transferible y hasta en ops", "Starter-kit probado en Copilot; machine-sync con guardrails."),
+        ("7", "Transferible y hasta en ops", "Starter-kit probado en Copilot; registro compartido con guardia v2."),
         ("8", "El grafo de tickets (graphify)", "507 nodos · 35 comunidades: history-first sin LLM."),
     ]
     for i, (n, t, d) in enumerate(cards2):

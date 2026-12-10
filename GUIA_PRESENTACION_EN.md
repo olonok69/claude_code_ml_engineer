@@ -421,6 +421,8 @@ is added and it goes into the `PLAYBOOK`.
 
 🗣️ *"The agent orchestrates and that's where the inference lives; the expensive part concentrates in plan/code/verify, not in searching."*
 
+🗣️ *"Since December, once a test is RED it is frozen: if the agent loosens it to go green, a gate stops it and only the human can approve it."*
+
 ---
 
 ## 9. The method's tools
@@ -581,6 +583,8 @@ from a ticket or a PR; moving degenerates into archiving everything; and each pe
 🗣️ *"And when the durable trail goes from one machine to a team, a new question appears that didn't
 exist before: the agent has to know which machine it's on before it acts."*
 
+🗣️ *"The guard protects every file in both directions; a conflict is merged, not won."*
+
 ---
 
 # PART 3 — The ticket knowledge graph (graphify)
@@ -659,7 +663,7 @@ node panel, and community filter):
 /kg <ticket|tema>     # a node's neighbors   (graphify explain)  ← the most common use
 /kg <A> <B>           # shortest path A<->B (graphify path)
 /kg find <substr>     # discover a node's exact name
-/kg-refresh           # rebuild after new tickets (cheap, re-runnable)
+/kg-refresh           # rebuild after new tickets (publisher, ~1 h)
 ```
 
 Fuzzy matching: `TKT-100`, `get_letter_end`, `"letter-end"` all resolve. **Deterministic, no LLM in the
@@ -672,6 +676,8 @@ query**: `kg_query.sh` reads `output/graph.json` directly. Real example: for an 
 > `grep`): smaller and targeted, not zero. Building the graph is thus an **investment** that amortizes: no
 > inference per query, **deterministic and reproducible** results (a better outcome), and time and money
 > saved per task. 🗣️ *"The graph isn't an expense: reason once, retrieve a thousand times."*
+
+🗣️ *"Refreshing the graph is not cheap: an hour and about a hundred names, publisher only."*
 
 **Where it hooks in:** at **stage 1 (Orient)** of the methodology — the *history-first* rule in the
 `CLAUDE.md` says **run `/kg <ticket|tema>` before grepping** in `data/changes/`. The graph points to

@@ -105,8 +105,8 @@ TRANSLATIONS = {
         ('/kg find <substr>  # exact node name',),
     '/kg saca la zona de peligro (un SHARP_EDGE que restringe el fix); git/gh dan la base.':
         ('/kg surfaces the danger zone (a SHARP_EDGE constraining the fix); git/gh give the baseline.',),
-    '/kg-refresh        # reconstruir (barato)':
-        ('/kg-refresh        # rebuild (cheap)',),
+    '/kg-refresh        # reconstruir (publisher, ~1 h)':
+        ('/kg-refresh        # rebuild (publisher, ~1 h)',),
     '/rewind    # checkpoints (Esc+Esc)':
         ('/rewind    # checkpoints (Esc+Esc)',),
     '01  Instalación y uso básico':
@@ -485,8 +485,8 @@ TRANSLATIONS = {
         ('Hooks',),
     'Hooks: el control determinista':
         ('Hooks: deterministic control',),
-    'Implementar: TDD RED → GREEN, mínimo':
-        ('Implement: TDD RED → GREEN, minimal',),
+    'Implementar: RED congelado → GREEN, mínimo':
+        ('Implement: frozen RED → GREEN, minimal',),
     'Inbound — solo delta':
         ('Inbound — delta only',),
     'Instalar (stdio)':
@@ -689,8 +689,8 @@ TRANSLATIONS = {
         ('Remote Control',),
     'Reproduce el síntoma donde lo ve el consumidor: el endpoint real, no una función interna.':
         ('Reproduce the symptom where the consumer sees it: the real endpoint, not an internal function.',),
-    'Revisión bot + persistir lecciones':
-        ('Bot review + persist lessons',),
+    'Revisión bot + persistir (items de conocimiento)':
+        ('Bot review + persist (knowledge items)',),
     'Routines (/schedule, infra Anthropic) · Desktop tasks · /loop.':
         ('Routines (/schedule, Anthropic infra) · Desktop tasks · /loop.',),
     'SUBAGENTE':
@@ -743,8 +743,8 @@ TRANSLATIONS = {
         ('Only at the end',),
     'Solo resultado → principal':
         ('Result only → main',),
-    'Starter-kit probado en Copilot; machine-sync con guardrails.':
-        ('Starter-kit proven on Copilot; machine-sync with guardrails.',),
+    'Starter-kit probado en Copilot; registro compartido con guardia v2.':
+        ('Starter-kit proven on Copilot; shared record with guard v2.',),
     'Subagentes especializados':
         ('Specialized subagents',),
     'Subagentes para investigar':
@@ -1260,8 +1260,8 @@ TRANSLATIONS.update({
         ("▸  ", "Write via sync · read via READ-ONLY mount"),
     "▸  Dry-run por defecto; --go explícito; --delete aparte":
         ("▸  ", "Dry-run by default; explicit --go; --delete separate"),
-    "▸  Versionado = 30 días, no merge · protege pull Y push":
-        ("▸  ", "Versioning = 30 days, not a merge · guard pull AND push"),
+    "▸  Versionado = 30 días, no merge · guardia v2: cada fichero, pull Y push":
+        ("▸  ", "Versioning = 30 days, not a merge · guard v2: every file, pull AND push"),
     "▸  Los docs mandan; el grafo se DERIVA de ellos":
         ("▸  ", "Docs rule; the graph is DERIVED from them"),
     "▸  Los ficheros por ticket casi nunca chocan":
