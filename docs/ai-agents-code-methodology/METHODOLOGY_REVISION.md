@@ -48,9 +48,10 @@ mechanisms, no client, account, ticket or person identifiers.
   person's own token and writes stay with a person; `evidence discover --list` downloads nothing;
   `preview` needs local setup and is a viewing aid, not a gate.
 
-## Not updated in this revision
+## Deck and scope notes
 
-- The decks in `presentacion/` (fragile two-step build, deliberate slide counts): the text that should
-  change is listed in `presentacion/_PENDING_DECK_UPDATE_2026-12-06.md`.
+- The decks in `presentacion/` were rebuilt for this revision on 2026-12-10 (same slide counts): the flow
+  stages 6 and 11, the S3 rules panel (guard v2), the `/kg-refresh` cost line and the closing card now
+  match the methodology, and the speaker guides carry one spoken line for each of those slides.
 - The knowledge-graph scripts in `docs/knowledge-graph/` are an earlier snapshot (no `request` /
   `queue` / `check-seed`, no `kg_labels.py`); the `kg-refresh` skill describes the current procedure.

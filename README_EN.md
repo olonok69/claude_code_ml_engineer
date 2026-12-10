@@ -19,6 +19,19 @@ parts**, two written guides, and real, runnable examples. Aimed at **developers*
   corpus, `/kg-refresh` pipeline, zero-LLM `/kg` queries, the real graph visualization
   (507 nodes · 35 communities) and where it hooks into the methodology.
 
+## The series
+
+Same course and same method, applied to six tools. Every volume shares the methodology (revision `2026-12-06.3`) and the ticket graph; what changes is Part 1 and the adaptation of the method to each tool.
+
+| Volume | Tool | Repository |
+|---|---|---|
+| 1 | Claude Code | **this repository** |
+| 2 | Cursor | [`cursor_code_ml_engineer`](https://github.com/olonok69/cursor_code_ml_engineer) |
+| 3 | Pi | [`pi_code_ml_engineer`](https://github.com/olonok69/pi_code_ml_engineer) |
+| 4 | GitHub Copilot | [`copilot_code_ml_engineer`](https://github.com/olonok69/copilot_code_ml_engineer) |
+| 5 | Codex CLI | [`codex_code_ml_engineer`](https://github.com/olonok69/codex_code_ml_engineer) |
+| 6 | OpenClaw | [`openclaw_code_ml_engineer`](https://github.com/olonok69/openclaw_code_ml_engineer) |
+
 ## Contents
 
 | File | What it is |
